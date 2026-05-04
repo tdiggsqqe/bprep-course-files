@@ -1,0 +1,232 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Bill Rate Calculator — BPrep Services</title><style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#0A1628;display:flex;justify-content:center;padding:24px 12px 48px;}
+.card{background:#fff;border-radius:12px;width:100%;max-width:700px;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,.3);}
+.hdr{background:#0A1628;padding:22px 28px 18px;border-bottom:3px solid #C9A84C;}
+.hdr-top{font-size:10px;font-weight:bold;letter-spacing:.12em;text-transform:uppercase;color:#C9A84C;margin-bottom:5px;}
+.hdr h1{color:#fff;font-size:20px;font-weight:bold;}
+.hdr-sub{color:rgba(255,255,255,.5);font-size:12px;margin-top:4px;}
+.body{padding:24px 28px 28px;}
+.section-hdr{background:#0A1628;color:#C9A84C;font-size:10px;font-weight:bold;letter-spacing:.1em;text-transform:uppercase;padding:7px 12px;border-radius:3px;margin:20px 0 12px;}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+.row.tri{grid-template-columns:1fr 1fr 1fr;}
+.field{display:flex;flex-direction:column;gap:4px;}
+label{font-size:11px;font-weight:bold;color:#0A1628;letter-spacing:.03em;text-transform:uppercase;}
+input[type=number],input[type=range],select{border:2px solid #D1D9E6;border-radius:6px;padding:9px 12px;font-size:14px;color:#0A1628;width:100%;outline:none;transition:border-color .15s;}
+input[type=number]:focus,select:focus{border-color:#C9A84C;}
+input[type=range]{padding:4px 0;border:none;accent-color:#C9A84C;}
+.hint{font-size:11px;color:#7A8FA8;margin-top:2px;}
+.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0;}
+.result-box{background:#F4F6FA;border-radius:8px;padding:14px 12px;text-align:center;border:1px solid #E2E8F0;}
+.result-box.highlight{background:#0A1628;border-color:#0A1628;}
+.result-label{font-size:10px;font-weight:bold;letter-spacing:.06em;text-transform:uppercase;color:#7A8FA8;margin-bottom:5px;}
+.result-box.highlight .result-label{color:#C9A84C;}
+.result-val{font-size:24px;font-weight:bold;color:#0A1628;}
+.result-box.highlight .result-val{color:#fff;}
+.result-sub{font-size:11px;color:#7A8FA8;margin-top:2px;}
+.result-box.highlight .result-sub{color:rgba(255,255,255,.5);}
+.result-box.good .result-val{color:#1a7a4a;}
+.result-box.warn .result-val{color:#c0392b;}
+.breakdown{background:#F9F3E3;border:1px solid #E8C97A;border-left:4px solid #C9A84C;border-radius:0 6px 6px 0;padding:14px 16px;margin:14px 0;font-size:13px;color:#3D4F6A;line-height:1.8;}
+.breakdown strong{color:#0A1628;}
+.rate-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px;}
+.rate-table th{background:#0A1628;color:#C9A84C;padding:8px 10px;text-align:left;font-size:10px;font-weight:bold;letter-spacing:.06em;text-transform:uppercase;}
+.rate-table td{padding:8px 10px;border-bottom:1px solid #E2E8F0;color:#3D4F6A;}
+.rate-table tr:nth-child(even) td{background:#F8F9FB;}
+.btn{background:#0A1628;color:#C9A84C;border:none;border-radius:8px;padding:10px 24px;font-size:14px;font-weight:bold;cursor:pointer;margin-top:4px;}
+.btn:hover{background:#1E3A5F;}
+.ftr{background:#0A1628;padding:10px 24px;display:flex;justify-content:space-between;font-size:11px;}
+.ftr-b{color:#C9A84C;font-weight:bold;letter-spacing:.06em;}
+.ftr-u{color:rgba(255,255,255,.3);}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#E8F5EF;border:1px solid #1a7a4a;border-radius:20px;padding:3px 10px;font-size:11px;font-weight:bold;color:#1a7a4a;margin-left:8px;}
+.pill.warn{background:#FDEDEC;border-color:#c0392b;color:#c0392b;}
+</style></head><body>
+<div class="card">
+<div class="hdr">
+  <div class="hdr-top">BPrep Services · Module 5 — Staffing Financials</div>
+  <h1>Bill Rate Calculator</h1>
+  <div class="hdr-sub">Calculate your minimum bill rate and projected profit margin for any role</div>
+</div>
+<div class="body">
+  <div class="section-hdr">1 — Enter worker pay rate</div>
+  <div class="row">
+    <div class="field">
+      <label>Worker Pay Rate ($/hr)</label>
+      <input type="number" id="payRate" value="15.00" min="7.25" max="100" step="0.25" oninput="calc()">
+    </div>
+    <div class="field">
+      <label>Role Type</label>
+      <select id="roleType" onchange="setDefaults()">
+        <option value="warehouse">Warehouse / Light Industrial</option>
+        <option value="callcenter">Call Center / Customer Service</option>
+        <option value="collections">Collections / Recovery</option>
+        <option value="event">Event Staffing</option>
+        <option value="admin">Administrative / Clerical</option>
+        <option value="healthcare">Healthcare Administrative</option>
+        <option value="custom">Custom Role</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="section-hdr">2 — Payroll burden breakdown</div>
+  <div class="row tri">
+    <div class="field">
+      <label>FICA (%)</label>
+      <input type="number" id="fica" value="7.65" min="0" max="20" step="0.05" oninput="calc()">
+      <div class="hint">Fixed at 7.65%</div>
+    </div>
+    <div class="field">
+      <label>Workers Comp (%)</label>
+      <input type="number" id="wc" value="2.80" min="0" max="15" step="0.1" oninput="calc()">
+      <div class="hint">Varies by class code</div>
+    </div>
+    <div class="field">
+      <label>SUTA + FUTA (%)</label>
+      <input type="number" id="suta" value="2.60" min="0" max="10" step="0.1" oninput="calc()">
+      <div class="hint">FUTA 0.6% + SUTA ~2%</div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="field">
+      <label>GL Insurance alloc. (%)</label>
+      <input type="number" id="gl" value="0.70" min="0" max="5" step="0.1" oninput="calc()">
+    </div>
+    <div class="field">
+      <label>Overhead alloc. (%)</label>
+      <input type="number" id="overhead" value="5.00" min="0" max="20" step="0.5" oninput="calc()">
+      <div class="hint">Admin, software, office</div>
+    </div>
+  </div>
+
+  <div class="section-hdr">3 — Set your target margin</div>
+  <div class="row">
+    <div class="field">
+      <label>Target Gross Margin: <span id="marginLabel">28%</span></label>
+      <input type="range" id="margin" min="15" max="55" value="28" step="1" oninput="calc()">
+      <div class="hint">Slide to adjust · Industry range: 20–35%</div>
+    </div>
+    <div class="field">
+      <label>Your Quoted Bill Rate ($/hr)</label>
+      <input type="number" id="quotedRate" value="0" min="0" max="200" step="0.25" oninput="calcFromQuoted()" placeholder="Optional — enter to check margin">
+      <div class="hint">Enter to see if your quote is profitable</div>
+    </div>
+  </div>
+
+  <div class="section-hdr">4 — Results</div>
+  <div class="result-grid">
+    <div class="result-box">
+      <div class="result-label">Fully loaded cost</div>
+      <div class="result-val" id="rFLC">$0.00</div>
+      <div class="result-sub">per hour</div>
+    </div>
+    <div class="result-box highlight">
+      <div class="result-label">Minimum bill rate</div>
+      <div class="result-val" id="rBill">$0.00</div>
+      <div class="result-sub">at target margin</div>
+    </div>
+    <div class="result-box" id="rNetBox">
+      <div class="result-label">Net profit/hr (est.)</div>
+      <div class="result-val" id="rNet">$0.00</div>
+      <div class="result-sub">after burden</div>
+    </div>
+  </div>
+  <div class="breakdown" id="breakdown"></div>
+
+  <div class="section-hdr">Common role benchmarks</div>
+  <table class="rate-table">
+    <thead><tr><th>Role</th><th>Typical Pay</th><th>Typical Markup</th><th>Typical Bill Rate</th></tr></thead>
+    <tbody>
+      <tr><td>Warehouse Associate</td><td>$14.00</td><td>35%</td><td>$18.90</td></tr>
+      <tr><td>Customer Service Rep</td><td>$15.00</td><td>43%</td><td>$21.45</td></tr>
+      <tr><td>Collections Agent</td><td>$17.00</td><td>47%</td><td>$24.99</td></tr>
+      <tr><td>Forklift Operator</td><td>$17.00</td><td>38%</td><td>$23.46</td></tr>
+      <tr><td>Event Staff</td><td>$15.00</td><td>47%</td><td>$22.05</td></tr>
+      <tr><td>Admin / Clerical</td><td>$16.00</td><td>45%</td><td>$23.20</td></tr>
+      <tr><td>Healthcare Admin</td><td>$18.00</td><td>55%</td><td>$27.90</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="ftr"><div class="ftr-b">BILL RATE CALCULATOR · BPREP SERVICES</div><div class="ftr-u">www.bprepsvcs.net</div></div>
+</div>
+<script>
+const ROLE_DEFAULTS = {
+  warehouse:{wc:3.0,overhead:5.0,margin:30},
+  callcenter:{wc:1.5,overhead:5.0,margin:32},
+  collections:{wc:1.5,overhead:5.0,margin:35},
+  event:{wc:2.5,overhead:6.0,margin:35},
+  admin:{wc:1.2,overhead:5.0,margin:33},
+  healthcare:{wc:1.5,overhead:5.0,margin:40},
+  custom:{wc:2.8,overhead:5.0,margin:28},
+};
+function setDefaults(){
+  const role = document.getElementById('roleType').value;
+  const d = ROLE_DEFAULTS[role];
+  document.getElementById('wc').value = d.wc;
+  document.getElementById('overhead').value = d.overhead;
+  document.getElementById('margin').value = d.margin;
+  calc();
+}
+function calc(){
+  const pay = parseFloat(document.getElementById('payRate').value)||0;
+  const fica = parseFloat(document.getElementById('fica').value)||0;
+  const wc = parseFloat(document.getElementById('wc').value)||0;
+  const suta = parseFloat(document.getElementById('suta').value)||0;
+  const gl = parseFloat(document.getElementById('gl').value)||0;
+  const oh = parseFloat(document.getElementById('overhead').value)||0;
+  const margin = parseInt(document.getElementById('margin').value)||28;
+  document.getElementById('marginLabel').textContent = margin+'%';
+  const burden = fica + wc + suta + gl + oh;
+  const flc = pay * (1 + burden/100);
+  const billRate = flc / (1 - margin/100);
+  const grossMargin = billRate - pay;
+  const netMargin = billRate - flc;
+  const markup = pay > 0 ? ((billRate - pay)/pay*100) : 0;
+  document.getElementById('rFLC').textContent = '$'+flc.toFixed(2);
+  document.getElementById('rBill').textContent = '$'+billRate.toFixed(2);
+  document.getElementById('rNet').textContent = '$'+netMargin.toFixed(2);
+  const netBox = document.getElementById('rNetBox');
+  netBox.className = 'result-box' + (netMargin >= 3 ? ' good' : ' warn');
+  document.getElementById('breakdown').innerHTML =
+    '<strong>Pay Rate:</strong> $'+pay.toFixed(2)+'/hr<br>'+
+    '<strong>Payroll Burden ('+burden.toFixed(2)+'%):</strong> $'+(pay*burden/100).toFixed(2)+'/hr<br>'+
+    '<strong>Fully Loaded Cost:</strong> $'+flc.toFixed(2)+'/hr<br>'+
+    '<strong>Minimum Bill Rate ('+margin+'% gross margin):</strong> $'+billRate.toFixed(2)+'/hr<br>'+
+    '<strong>Gross Markup:</strong> '+markup.toFixed(1)+'% &nbsp;·&nbsp; <strong>Gross Margin:</strong> $'+grossMargin.toFixed(2)+'/hr &nbsp;·&nbsp; <strong>Net Margin:</strong> $'+netMargin.toFixed(2)+'/hr<br>'+
+    '<strong>Weekly net (40 hrs):</strong> $'+(netMargin*40).toFixed(2)+' &nbsp;·&nbsp; <strong>Annual net (50 wks, 1 worker):</strong> $'+(netMargin*40*50).toFixed(0);
+  const qv = parseFloat(document.getElementById('quotedRate').value);
+  if(qv > 0) calcFromQuoted();
+}
+function calcFromQuoted(){
+  const pay = parseFloat(document.getElementById('payRate').value)||0;
+  const fica = parseFloat(document.getElementById('fica').value)||0;
+  const wc = parseFloat(document.getElementById('wc').value)||0;
+  const suta = parseFloat(document.getElementById('suta').value)||0;
+  const gl = parseFloat(document.getElementById('gl').value)||0;
+  const oh = parseFloat(document.getElementById('overhead').value)||0;
+  const burden = fica + wc + suta + gl + oh;
+  const flc = pay * (1 + burden/100);
+  const qv = parseFloat(document.getElementById('quotedRate').value)||0;
+  if(qv <= 0) return;
+  const qMargin = qv > 0 ? ((qv - flc)/qv*100) : 0;
+  const qNet = qv - flc;
+  const box = document.getElementById('breakdown');
+  const extra = '<br><strong>Your quoted rate ($'+qv.toFixed(2)+'):</strong> Gross margin = '+qMargin.toFixed(1)+'% | Net profit = $'+qNet.toFixed(2)+'/hr' +
+    (qMargin < 20 ? ' ⚠️ Below recommended minimum' : qMargin >= 25 ? ' ✓ Profitable' : ' Acceptable');
+  box.innerHTML = box.innerHTML + extra;
+}
+calc();
+</script>
+<script>
+(function(){
+  function sendHeight(){
+    var h = document.body.scrollHeight || document.documentElement.scrollHeight;
+    window.parent.postMessage({type:'iframeHeight',height:h},'*');
+  }
+  window.addEventListener('load', sendHeight);
+  window.addEventListener('resize', sendHeight);
+  // Also send after any click (quiz answers expand content)
+  document.addEventListener('click', function(){setTimeout(sendHeight,300);});
+})();
+</script>
+</body></html>

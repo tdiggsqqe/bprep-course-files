@@ -1,0 +1,150 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Quiz: Legal Setup & Business Formation — BPrep Services</title><style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#0A1628;display:flex;justify-content:center;align-items:flex-start;min-height:100vh;padding:24px 12px 48px;}
+.card{background:#fff;border-radius:12px;width:100%;max-width:680px;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,.3);}
+.hdr{background:#0A1628;padding:24px 28px 20px;border-bottom:3px solid #C9A84C;}
+.hdr-top{font-size:10px;font-weight:bold;letter-spacing:.12em;text-transform:uppercase;color:#C9A84C;margin-bottom:6px;}
+.hdr h1{color:#fff;font-size:20px;font-weight:bold;}
+.body{padding:24px 28px 28px;}
+.q-block{margin-bottom:20px;}
+.q-label{font-size:13px;font-weight:bold;color:#0A1628;margin-bottom:8px;line-height:1.4;}
+.q-num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;background:#C9A84C;color:#0A1628;border-radius:50%;font-size:11px;font-weight:bold;margin-right:6px;flex-shrink:0;}
+.opts{display:flex;flex-direction:column;gap:6px;}
+.opt{display:flex;align-items:center;gap:10px;padding:10px 14px;border:2px solid #E2E8F0;border-radius:8px;cursor:pointer;font-size:13.5px;color:#3D4F6A;transition:all .15s;}
+.opt:hover{border-color:#C9A84C;background:#F9F3E3;}
+.opt.selected{border-color:#C9A84C;background:#F9F3E3;color:#0A1628;font-weight:500;}
+.opt.correct{border-color:#1a7a4a;background:#E8F5EF;color:#1a7a4a;}
+.opt.wrong{border-color:#c0392b;background:#FDEDEC;color:#c0392b;}
+.opt-dot{width:18px;height:18px;border:2px solid #C2CCD8;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s;}
+.opt.selected .opt-dot,.opt.correct .opt-dot{border-color:#C9A84C;background:#C9A84C;}
+.opt.correct .opt-dot{border-color:#1a7a4a;background:#1a7a4a;}
+.opt.wrong .opt-dot{border-color:#c0392b;background:#c0392b;}
+.opt-dot::after{content:'';width:6px;height:6px;border-radius:50%;background:#fff;display:none;}
+.opt.selected .opt-dot::after,.opt.correct .opt-dot::after,.opt.wrong .opt-dot::after{display:block;}
+.explanation{display:none;margin-top:8px;padding:10px 14px;background:#F4F6FA;border-left:3px solid #C9A84C;border-radius:0 6px 6px 0;font-size:12.5px;color:#3D4F6A;line-height:1.6;}
+.explanation.show{display:block;}
+.btn-row{display:flex;gap:10px;margin-top:24px;}
+.btn{padding:10px 24px;border:none;border-radius:8px;font-size:14px;font-weight:bold;cursor:pointer;transition:background .15s;}
+.btn-primary{background:#0A1628;color:#C9A84C;}
+.btn-primary:hover{background:#1E3A5F;}
+.btn-secondary{background:#F4F6FA;color:#0A1628;border:1px solid #D1D9E6;}
+.btn-secondary:hover{background:#E8EBF0;}
+.score-box{display:none;text-align:center;padding:24px;background:#F9F3E3;border-radius:8px;margin-top:20px;border:2px solid #C9A84C;}
+.score-box.show{display:block;}
+.score-num{font-size:48px;font-weight:bold;color:#C9A84C;}
+.score-label{font-size:14px;color:#0A1628;margin-top:4px;}
+.score-msg{font-size:13px;color:#3D4F6A;margin-top:8px;line-height:1.5;}
+.progress-bar{height:4px;background:#E2E8F0;border-radius:2px;margin-bottom:20px;overflow:hidden;}
+.progress-fill{height:100%;background:#C9A84C;border-radius:2px;transition:width .4s ease;}
+.ftr{background:#0A1628;padding:10px 24px;display:flex;justify-content:space-between;font-size:11px;}
+.ftr-b{color:#C9A84C;font-weight:bold;letter-spacing:.06em;}
+.ftr-u{color:rgba(255,255,255,.3);}
+</style></head><body>
+<div class="card">
+<div class="hdr"><div class="hdr-top">BPrep Services · Module 4</div><h1>Quiz: Legal Setup & Business Formation</h1></div>
+<div class="body">
+<div class="progress-bar"><div class="progress-fill" id="pFill" style="width:0%"></div></div>
+<div style="font-size:11px;color:#7A8FA8;text-align:right;margin-bottom:16px;" id="pLabel">0/5 answered</div>
+<div class="q-block" data-correct="opt1">
+<div class="q-label"><span class="q-num">1</span>What is the correct order for the first three formation steps?</div>
+<div class="opts"><div class="opt" data-value="opt0"><div class="opt-dot"></div>Insurance → LLC → EIN</div><div class="opt" data-value="opt1"><div class="opt-dot"></div>LLC → EIN → Business bank account</div><div class="opt" data-value="opt2"><div class="opt-dot"></div>EIN → LLC → Insurance</div><div class="opt" data-value="opt3"><div class="opt-dot"></div>Business bank account → EIN → LLC</div></div>
+<div class="explanation">You must form the LLC first to have a legal entity. Then get the EIN (required to open a bank account). Then open the business bank account using your LLC documents and EIN. Insurance comes after these foundational steps are complete.</div>
+</div><div class="q-block" data-correct="opt1">
+<div class="q-label"><span class="q-num">2</span>Workers Compensation insurance is described as 'non-negotiable' for industrial clients because:</div>
+<div class="opts"><div class="opt" data-value="opt0"><div class="opt-dot"></div>It's required by federal law in all states</div><div class="opt" data-value="opt1"><div class="opt-dot"></div>Most industrial clients will require proof before signing and it protects you from injury claims by placed workers</div><div class="opt" data-value="opt2"><div class="opt-dot"></div>It covers your agency's office equipment</div><div class="opt" data-value="opt3"><div class="opt-dot"></div>It replaces general liability insurance</div></div>
+<div class="explanation">Workers comp covers medical bills and lost wages for workers injured while on assignment at client sites. Industrial clients (warehouses, manufacturing) require proof of coverage before signing any agreement because they know workplace injuries happen. Without it, you have no protection and no industrial clients.</div>
+</div><div class="q-block" data-correct="opt1">
+<div class="q-label"><span class="q-num">3</span>An Operating Agreement is required even for a single-member LLC primarily because:</div>
+<div class="opts"><div class="opt" data-value="opt0"><div class="opt-dot"></div>The IRS requires it for tax filing</div><div class="opt" data-value="opt1"><div class="opt-dot"></div>Banks and some clients require it, and it protects your personal asset separation</div><div class="opt" data-value="opt2"><div class="opt-dot"></div>It's required to get an EIN</div><div class="opt" data-value="opt3"><div class="opt-dot"></div>It determines your NAICS codes</div></div>
+<div class="explanation">Banks almost always require an Operating Agreement to open a business account. Some clients require it to verify your legal structure. It also strengthens the legal separation between your personal assets and the business — critical if the business is ever sued.</div>
+</div><div class="q-block" data-correct="opt2">
+<div class="q-label"><span class="q-num">4</span>Your NAICS code 561320 means your business is classified as:</div>
+<div class="opts"><div class="opt" data-value="opt0"><div class="opt-dot"></div>Employment Placement Agency</div><div class="opt" data-value="opt1"><div class="opt-dot"></div>Professional Employer Organization</div><div class="opt" data-value="opt2"><div class="opt-dot"></div>Temporary Help Services</div><div class="opt" data-value="opt3"><div class="opt-dot"></div>Staffing Consulting Firm</div></div>
+<div class="explanation">NAICS 561320 is Temporary Help Services — the primary code for agencies that place temporary workers at client sites. You should also identify with 561311 (Employment Placement Agencies) and 561330 (Professional Employer Organizations) for broader coverage on insurance applications, SAM.gov registration, and government contracts.</div>
+</div><div class="q-block" data-correct="opt2">
+<div class="q-label"><span class="q-num">5</span>A potential client asks for your Certificate of Insurance (COI) before signing. Which policy covers them as an additional insured?</div>
+<div class="opts"><div class="opt" data-value="opt0"><div class="opt-dot"></div>Workers Compensation</div><div class="opt" data-value="opt1"><div class="opt-dot"></div>Professional Liability (E&O)</div><div class="opt" data-value="opt2"><div class="opt-dot"></div>General Liability</div><div class="opt" data-value="opt3"><div class="opt-dot"></div>Umbrella/Excess</div></div>
+<div class="explanation">General Liability is the policy clients are added to as an additional insured. When a client requests your COI, they want to see your GL policy with their company name listed. This protects them if a placed worker causes property damage or bodily injury at their site.</div>
+</div>
+<div class="btn-row">
+<button class="btn btn-primary" id="submitBtn">See my score</button>
+<button class="btn btn-secondary" id="resetBtn">Reset</button>
+</div>
+<div class="score-box" id="scoreBox">
+<div class="score-num"></div>
+<div class="score-label"></div>
+<div class="score-msg">Complete all lessons in this module before moving on. Your score is not recorded — this is for your own learning.</div>
+</div>
+</div>
+<div class="ftr"><div class="ftr-b">BPREP SERVICES · MODULE 4</div><div class="ftr-u">www.bprepsvcs.net</div></div>
+</div>
+<script>
+const qs = document.querySelectorAll('.q-block');
+let answered = 0;
+const total = qs.length;
+function updateProgress(){
+  document.getElementById('pFill').style.width = (answered/total*100)+'%';
+  document.getElementById('pLabel').textContent = answered+'/'+total+' answered';
+}
+qs.forEach(q=>{
+  const opts = q.querySelectorAll('.opt');
+  const correct = q.dataset.correct;
+  const explanation = q.querySelector('.explanation');
+  opts.forEach(opt=>{
+    opt.addEventListener('click',()=>{
+      if(q.dataset.done) return;
+      q.dataset.done = '1';
+      answered++;
+      updateProgress();
+      const chosen = opt.dataset.value;
+      opts.forEach(o=>{
+        if(o.dataset.value === correct) o.classList.add('correct');
+        else if(o === opt && chosen !== correct) o.classList.add('wrong');
+      });
+      opt.classList.add('selected');
+      if(explanation) explanation.classList.add('show');
+    });
+  });
+});
+document.getElementById('submitBtn').addEventListener('click',()=>{
+  let score = 0;
+  qs.forEach(q=>{
+    if(q.dataset.done){
+      const selected = q.querySelector('.opt.selected');
+      if(selected && selected.dataset.value === q.dataset.correct) score++;
+    }
+  });
+  const pct = Math.round(score/total*100);
+  const sb = document.getElementById('scoreBox');
+  sb.querySelector('.score-num').textContent = score+'/'+total;
+  sb.querySelector('.score-label').textContent = pct+'% — '+(pct>=80?'Excellent!':pct>=60?'Good — review the explanations above.':'Review this module again before moving on.');
+  sb.classList.add('show');
+  sb.scrollIntoView({behavior:'smooth'});
+});
+document.getElementById('resetBtn').addEventListener('click',()=>{
+  qs.forEach(q=>{
+    delete q.dataset.done;
+    q.querySelectorAll('.opt').forEach(o=>o.className='opt');
+    const ex = q.querySelector('.explanation');
+    if(ex) ex.classList.remove('show');
+  });
+  answered = 0;
+  updateProgress();
+  document.getElementById('scoreBox').classList.remove('show');
+});
+updateProgress();
+</script>
+<script>
+(function(){
+  function sendHeight(){
+    var h = document.body.scrollHeight || document.documentElement.scrollHeight;
+    window.parent.postMessage({type:'iframeHeight',height:h},'*');
+  }
+  window.addEventListener('load', sendHeight);
+  window.addEventListener('resize', sendHeight);
+  // Also send after any click (quiz answers expand content)
+  document.addEventListener('click', function(){setTimeout(sendHeight,300);});
+})();
+</script>
+</body></html>

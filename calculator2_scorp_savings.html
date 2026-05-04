@@ -1,0 +1,152 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>S-Corp Savings Estimator — BPrep Services</title><style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#0A1628;display:flex;justify-content:center;padding:24px 12px 48px;}
+.card{background:#fff;border-radius:12px;width:100%;max-width:700px;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,.3);}
+.hdr{background:#0A1628;padding:22px 28px 18px;border-bottom:3px solid #C9A84C;}
+.hdr-top{font-size:10px;font-weight:bold;letter-spacing:.12em;text-transform:uppercase;color:#C9A84C;margin-bottom:5px;}
+.hdr h1{color:#fff;font-size:20px;font-weight:bold;}
+.hdr-sub{color:rgba(255,255,255,.5);font-size:12px;margin-top:4px;}
+.body{padding:24px 28px 28px;}
+.section-hdr{background:#0A1628;color:#C9A84C;font-size:10px;font-weight:bold;letter-spacing:.1em;text-transform:uppercase;padding:7px 12px;border-radius:3px;margin:20px 0 12px;}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+.row.tri{grid-template-columns:1fr 1fr 1fr;}
+.field{display:flex;flex-direction:column;gap:4px;}
+label{font-size:11px;font-weight:bold;color:#0A1628;letter-spacing:.03em;text-transform:uppercase;}
+input[type=number],input[type=range],select{border:2px solid #D1D9E6;border-radius:6px;padding:9px 12px;font-size:14px;color:#0A1628;width:100%;outline:none;transition:border-color .15s;}
+input[type=number]:focus,select:focus{border-color:#C9A84C;}
+input[type=range]{padding:4px 0;border:none;accent-color:#C9A84C;}
+.hint{font-size:11px;color:#7A8FA8;margin-top:2px;}
+.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0;}
+.result-box{background:#F4F6FA;border-radius:8px;padding:14px 12px;text-align:center;border:1px solid #E2E8F0;}
+.result-box.highlight{background:#0A1628;border-color:#0A1628;}
+.result-label{font-size:10px;font-weight:bold;letter-spacing:.06em;text-transform:uppercase;color:#7A8FA8;margin-bottom:5px;}
+.result-box.highlight .result-label{color:#C9A84C;}
+.result-val{font-size:24px;font-weight:bold;color:#0A1628;}
+.result-box.highlight .result-val{color:#fff;}
+.result-sub{font-size:11px;color:#7A8FA8;margin-top:2px;}
+.result-box.highlight .result-sub{color:rgba(255,255,255,.5);}
+.result-box.good .result-val{color:#1a7a4a;}
+.result-box.warn .result-val{color:#c0392b;}
+.breakdown{background:#F9F3E3;border:1px solid #E8C97A;border-left:4px solid #C9A84C;border-radius:0 6px 6px 0;padding:14px 16px;margin:14px 0;font-size:13px;color:#3D4F6A;line-height:1.8;}
+.breakdown strong{color:#0A1628;}
+.rate-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px;}
+.rate-table th{background:#0A1628;color:#C9A84C;padding:8px 10px;text-align:left;font-size:10px;font-weight:bold;letter-spacing:.06em;text-transform:uppercase;}
+.rate-table td{padding:8px 10px;border-bottom:1px solid #E2E8F0;color:#3D4F6A;}
+.rate-table tr:nth-child(even) td{background:#F8F9FB;}
+.btn{background:#0A1628;color:#C9A84C;border:none;border-radius:8px;padding:10px 24px;font-size:14px;font-weight:bold;cursor:pointer;margin-top:4px;}
+.btn:hover{background:#1E3A5F;}
+.ftr{background:#0A1628;padding:10px 24px;display:flex;justify-content:space-between;font-size:11px;}
+.ftr-b{color:#C9A84C;font-weight:bold;letter-spacing:.06em;}
+.ftr-u{color:rgba(255,255,255,.3);}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#E8F5EF;border:1px solid #1a7a4a;border-radius:20px;padding:3px 10px;font-size:11px;font-weight:bold;color:#1a7a4a;margin-left:8px;}
+.pill.warn{background:#FDEDEC;border-color:#c0392b;color:#c0392b;}
+</style></head><body>
+<div class="card">
+<div class="hdr">
+  <div class="hdr-top">BPrep Services · Module 12 — S-Corp Election</div>
+  <h1>S-Corp Savings Estimator</h1>
+  <div class="hdr-sub">Estimate your annual tax savings from electing S-Corp status</div>
+</div>
+<div class="body">
+  <div class="section-hdr">1 — Your agency financials</div>
+  <div class="row">
+    <div class="field"><label>Estimated Annual Net Profit ($)</label>
+      <input type="number" id="profit" value="120000" min="0" max="2000000" step="5000" oninput="go()">
+      <div class="hint">Revenue minus all business expenses</div></div>
+    <div class="field"><label>Your State</label>
+      <select id="state" onchange="go()">
+        <option value="0">Texas / Florida / No income tax</option>
+        <option value="0.015">Illinois (1.5% replacement tax)</option>
+        <option value="0.015">California (1.5% franchise tax)</option>
+        <option value="0.02">New York (~2% additional)</option>
+        <option value="0">Other state</option>
+      </select></div>
+  </div>
+  <div class="row">
+    <div class="field"><label>Proposed Reasonable Salary ($)</label>
+      <input type="number" id="salary" value="60000" min="0" max="500000" step="2500" oninput="go()">
+      <div class="hint">Market rate for your owner role; $45K-$75K typical for staffing</div></div>
+    <div class="field"><label>Additional S-Corp costs/year ($)</label>
+      <input type="number" id="costs" value="2000" min="0" max="10000" step="250" oninput="go()">
+      <div class="hint">CPA fees, payroll setup, extra admin (~$1,500-$3,000)</div></div>
+  </div>
+  <div class="section-hdr">2 — Results</div>
+  <div class="result-grid">
+    <div class="result-box"><div class="result-label">Tax as standard LLC</div>
+      <div class="result-val" id="r1">$0</div><div class="result-sub">SE tax on full profit</div></div>
+    <div class="result-box"><div class="result-label">Tax as S-Corp</div>
+      <div class="result-val" id="r2">$0</div><div class="result-sub">Payroll tax on salary only</div></div>
+    <div class="result-box highlight" id="rBox"><div class="result-label">Net annual savings</div>
+      <div class="result-val" id="r3">$0</div><div class="result-sub" id="r3s">after S-Corp costs</div></div>
+  </div>
+  <div class="breakdown" id="bd"></div>
+  <div id="rec" style="margin-top:12px;padding:12px 16px;border-radius:8px;font-size:13px;line-height:1.6;"></div>
+  <div class="section-hdr">S-Corp savings schedule</div>
+  <table class="rate-table"><thead><tr><th>Annual Profit</th><th>LLC SE Tax</th><th>S-Corp Tax</th><th>Gross Savings</th><th>Net Savings</th><th>Verdict</th></tr></thead>
+  <tbody id="sched"></tbody></table>
+  <p style="font-size:11px;color:#7A8FA8;margin-top:8px;line-height:1.5;">Estimates assume $60K reasonable salary and $2,000 in additional S-Corp costs. Consult a licensed CPA before any tax election decision. Educational purposes only.</p>
+</div>
+<div class="ftr"><div class="ftr-b">S-CORP SAVINGS ESTIMATOR · BPREP SERVICES</div><div class="ftr-u">www.bprepsvcs.net</div></div>
+</div>
+<script>
+function fmt(n){return '$'+Math.round(n).toLocaleString();}
+function go(){
+  var profit=parseFloat(document.getElementById('profit').value)||0;
+  var salary=parseFloat(document.getElementById('salary').value)||0;
+  var costs=parseFloat(document.getElementById('costs').value)||0;
+  var stateRate=parseFloat(document.getElementById('state').value)||0;
+  var threshold=168600, SE=0.153;
+  var llcTax=Math.min(profit,threshold)*SE+Math.max(0,profit-threshold)*0.029;
+  var stTax=Math.min(salary,threshold)*SE+Math.max(0,salary-threshold)*0.029;
+  var stateAddl=profit*stateRate;
+  var gross=llcTax-stTax;
+  var net=gross-costs-stateAddl;
+  var dist=Math.max(0,profit-salary);
+  document.getElementById('r1').textContent=fmt(llcTax);
+  document.getElementById('r2').textContent=fmt(stTax);
+  document.getElementById('r3').textContent=fmt(Math.max(0,net));
+  var rBox=document.getElementById('rBox');
+  rBox.className='result-box '+(net>=2000?'highlight good':net>=0?'highlight':'warn');
+  document.getElementById('r3s').textContent=net>=0?'after S-Corp costs':'costs exceed savings';
+  var stNote=stateAddl>0?' + '+fmt(stateAddl)+' state tax':'';
+  document.getElementById('bd').innerHTML=
+    '<strong>As Standard LLC:</strong> '+fmt(llcTax)+' SE tax on '+fmt(profit)+' profit<br>'+
+    '<strong>As S-Corp:</strong> Salary '+fmt(salary)+' | Distribution '+fmt(dist)+' (no SE tax)<br>'+
+    '<strong>S-Corp payroll tax:</strong> '+fmt(stTax)+stNote+'<br>'+
+    '<strong>Additional S-Corp costs:</strong> '+fmt(costs)+'<br>'+
+    '<strong>Gross savings:</strong> '+fmt(gross)+' &middot; <strong>Net savings:</strong> '+fmt(net)+'/year';
+  var rec=document.getElementById('rec');
+  if(net<0){rec.style.cssText='background:#FDEDEC;border:1px solid #c0392b;color:#c0392b;';
+    rec.innerHTML='<strong>Not yet at breakeven.</strong> Additional S-Corp costs exceed tax savings at this profit level. Re-evaluate when annual net profit exceeds $50,000.';}
+  else if(net<2000){rec.style.cssText='background:#FFF8E7;border:1px solid #F39C12;color:#856404;';
+    rec.innerHTML='<strong>Marginal savings.</strong> You are near breakeven. Consult a CPA to determine if election makes sense for your specific situation.';}
+  else{rec.style.cssText='background:#E8F5EF;border:1px solid #1a7a4a;color:#1a7a4a;';
+    rec.innerHTML='<strong>S-Corp election recommended.</strong> You could save '+fmt(net)+'/year. File IRS Form 2553 by March 15 for current-year effect, or within 75 days of LLC formation. Work with a licensed CPA on salary and filing.';}
+  var levels=[40000,60000,80000,100000,120000,150000,200000];
+  var rows='';
+  levels.forEach(function(p){
+    var lt=Math.min(p,threshold)*SE+Math.max(0,p-threshold)*0.029;
+    var sal=Math.min(60000,p);
+    var st=Math.min(sal,threshold)*SE+Math.max(0,sal-threshold)*0.029;
+    var gs=lt-st; var ns=gs-2000;
+    var v=ns<0?'<span style="color:#c0392b">Below breakeven</span>':ns<3000?'<span style="color:#856404">Borderline</span>':'<span style="color:#1a7a4a">Elect S-Corp</span>';
+    rows+='<tr><td>'+fmt(p)+'</td><td>'+fmt(lt)+'</td><td>'+fmt(st)+'</td><td>'+fmt(gs)+'</td><td>'+fmt(ns)+'</td><td>'+v+'</td></tr>';
+  });
+  document.getElementById('sched').innerHTML=rows;
+}
+go();
+</script>
+<script>
+(function(){
+  function sendHeight(){
+    var h = document.body.scrollHeight || document.documentElement.scrollHeight;
+    window.parent.postMessage({type:'iframeHeight',height:h},'*');
+  }
+  window.addEventListener('load', sendHeight);
+  window.addEventListener('resize', sendHeight);
+  // Also send after any click (quiz answers expand content)
+  document.addEventListener('click', function(){setTimeout(sendHeight,300);});
+})();
+</script>
+</body></html>
